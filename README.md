@@ -1,24 +1,68 @@
 # RunBook Co-Pilot
 
-AI-native co-pilot for incident response and runbook execution.
+**A 1337IT Solutions Product** - AI-native co-pilot for incident response and runbook execution.
 
-## Landing Page Experience
+## 📚 Documentation
 
-The marketing site lives inside the Next.js app at `projects/runbook-copilot/app`. Highlights added in this iteration:
+### Comprehensive Documentation
+- **Master Documentation**: Complete system overview, architecture, and configuration
+- **Quick Start Guide**: For new developers joining the project
+- **Operations Runbook**: Deployment, monitoring, and troubleshooting procedures
 
-- Hero section with visualized timeline/search mockups
-- Dedicated feature highlights for runbook search, postmortem generation, and incident timelines
-- Screenshot/testimonial placeholders so the design team can swap in real assets quickly
-- Waitlist form wired to a lightweight API endpoint that stores submissions locally (`app/data/waitlist-submissions.json`)
+**Google Drive Location**: `1337ITS/RunBook Co-Pilot/`
 
-Key entry points:
+### Quick Links
+- **Production Site**: https://runbook-copilot-six.vercel.app
+- **Query Engine API**: https://respectful-adaptation-production.up.railway.app
+- **Incident Timeline API**: https://pleasant-healing-production-889f.up.railway.app
+- **GitHub Repository**: https://github.com/aicbford-arch/runbook-copilot
 
-| File | Purpose |
-| --- | --- |
-| `app/app/page.tsx` | Marketing landing page (App Router) |
-| `app/app/api/waitlist/route.ts` | Waitlist POST endpoint |
-| `app/lib/waitlist.ts` | Utility used by the API to persist submissions |
-| `app/data/waitlist-submissions.json` | JSON store for captured leads |
+## 🏗️ Architecture Overview
+
+### Tech Stack
+- **Frontend**: Next.js 14 (TypeScript, Tailwind CSS, shadcn/ui)
+- **Backend**: Node.js/Express APIs on Railway
+- **Vector Database**: Qdrant Cloud for RAG pipeline
+- **Authentication**: Auth0 + NextAuth.js
+- **LLM**: OpenAI GPT-4 with Anthropic Claude fallback
+
+### Key Services
+1. **Frontend App** (`app/`): Next.js application on Vercel
+2. **Query Engine** (`query-engine/`): RAG-based search service
+3. **Incident Timeline** (`incident-timeline/`): Timeline management
+4. **Ingestion Pipeline** (`ingestion/`): Runbook processing to Qdrant
+
+## 🚀 Quick Start
+
+### Local Development
+```bash
+# Frontend
+cd app
+npm install
+npm run dev  # http://localhost:3000
+
+# Query Engine
+cd query-engine
+npm install
+npm run dev  # http://localhost:4000
+```
+
+### Environment Setup
+Copy `.env.local.example` to `.env.local` and configure:
+- API endpoints for local/remote backends
+- Auth0 credentials for authentication
+- OpenAI API key for embeddings
+
+## 📊 Current Status
+
+**Production Status**: ✅ Fully Operational
+- Frontend: Live on Vercel
+- Backend APIs: Healthy on Railway
+- RAG Pipeline: Functional with sample runbooks
+- Authentication: Auth0 integrated
+
+**Last Deployment**: 2026-02-21
+**Version**: 1.0 (Initial Production Release)
 
 ## Local Development
 

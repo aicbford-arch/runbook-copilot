@@ -1,8 +1,16 @@
 const express = require('express');
+const cors = require('cors');
 const morgan = require('morgan');
 const timelineRoutes = require('./routes/timelineRoutes');
 
 const app = express();
+
+// Enable CORS for the Vercel frontend
+app.use(cors({
+  origin: 'https://runbook-copilot-six.vercel.app',
+  methods: ['GET', 'POST', 'OPTIONS'],
+  credentials: true
+}));
 
 app.use(express.json());
 app.use(morgan('dev'));

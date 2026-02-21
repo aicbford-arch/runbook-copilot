@@ -1,4 +1,5 @@
 import express, { Request, Response, NextFunction } from 'express';
+import cors from 'cors';
 import { z } from 'zod';
 import { config } from './config';
 import { handleQuery } from './handlers/queryHandler';
@@ -7,6 +8,14 @@ import { handlePostmortem } from './handlers/postmortemHandler';
 import { logger } from './utils/logger';
 
 const app = express();
+
+// Enable CORS for the Vercel frontend
+app.use(cors({
+  origin: 'https://runbook-copilot-six.vercel.app',
+  methods: ['GET', 'POST', 'OPTIONS'],
+  credentials: true
+}));
+
 app.use(express.json({ limit: '2mb' }));
 
 const asyncHandler = (fn: (req: Request, res: Response) => Promise<void>) =>
