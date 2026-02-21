@@ -1,0 +1,10 @@
+[
+  {
+    "id": "rb_11",
+    "service": "payments-api",
+    "change_type": "playbook-update",
+    "summary": "Added DB failover procedure",
+    "changed_at": "2025-02-28T18:30:00Z",
+    "author": "sre@example.com"
+  }
+]

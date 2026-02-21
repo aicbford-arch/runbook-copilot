@@ -1,0 +1,26 @@
+{
+  "name": "runbook-copilot-slack-bot",
+  "version": "0.1.0",
+  "description": "Slack Bolt app for RunBook Co-Pilot in-channel queries",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js"
+  },
+  "keywords": [
+    "slack",
+    "bolt",
+    "runbook",
+    "incident"
+  ],
+  "author": "RunBook Co-Pilot",
+  "license": "MIT",
+  "dependencies": {
+    "@slack/bolt": "^3.17.1",
+    "axios": "^1.6.7",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "og_alert_1",
+    "incident_id": "INC-42",
+    "service": "payments-api",
+    "summary": "Downstream dependency latency",
+    "status": "open",
+    "created_at": "2025-03-01T10:15:00Z",
+    "resolved_at": null,
+    "priority": "P2"
+  }
+]
