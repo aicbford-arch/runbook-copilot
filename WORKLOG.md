@@ -14,3 +14,8 @@
   - ✅ End-to-end testing completed (landing page, waitlist, dashboard, APIs)
   - ✅ Deployment documentation created (DEPLOYMENT.md)
   - ✅ Project status updated
+- **2026-02-21 18:09 UTC** — RAG ingestion hotfix + validation:
+  - Investigated Qdrant Cloud collection `runbook_copilot` and found only 6 placeholder points (tmp docs + commit stubs), so `/query` returned "I don't have enough information".
+  - Rebuilt the ingestion CLI (`npm run build`) and reran local ingestion against `projects/runbook-copilot/sample-runbooks/` with `node dist/ingest.js local ../sample-runbooks` (requires `OPENAI_API_KEY`, `QDRANT_URL`, `QDRANT_API_KEY`).
+  - Confirmed `points_count` increased to 8 and payloads include `database-outage-runbook.md` + `api-latency-runbook.md` text.
+  - Hit the live Query Engine (`POST https://respectful-adaptation-production.up.railway.app/query`) with prompts like "How do I handle a database outage?", "What should I check during an API latency spike?", and "What recovery steps should I follow after restarting the database?" — responses now cite the correct runbooks with grounded guidance.
